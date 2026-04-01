@@ -1,0 +1,572 @@
+<!DOCTYPE html>
+<html lang="ar" dir="ltr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+  <title>Blockchain Mastery Pro | Gazaliano Quiz</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700;14..32,800&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      min-height: 100vh;
+      font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+      background: radial-gradient(ellipse at 20% 30%, #0a0c1a, #03050b);
+      position: relative;
+      padding: 1.5rem;
+      overflow-x: hidden;
+    }
+
+    /* animated background particles effect */
+    body::before {
+      content: '';
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background-image: 
+        radial-gradient(circle at 15% 50%, rgba(0, 255, 255, 0.08) 1px, transparent 1px),
+        radial-gradient(circle at 75% 80%, rgba(100, 80, 255, 0.08) 1px, transparent 1px);
+      background-size: 50px 50px, 80px 80px;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    /* animated gradient orbs */
+    .orb {
+      position: fixed;
+      border-radius: 50%;
+      filter: blur(80px);
+      opacity: 0.4;
+      z-index: 0;
+      pointer-events: none;
+      animation: float 20s infinite alternate ease-in-out;
+    }
+    .orb-1 { width: 40vw; height: 40vw; background: #2a6fdb; top: -10%; left: -10%; animation-duration: 25s; }
+    .orb-2 { width: 35vw; height: 35vw; background: #9b4dff; bottom: -15%; right: -5%; animation-duration: 30s; }
+    .orb-3 { width: 25vw; height: 25vw; background: #00c9a7; top: 40%; left: 60%; animation-duration: 18s; opacity: 0.3; }
+    @keyframes float {
+      0% { transform: translate(0, 0) scale(1); }
+      100% { transform: translate(5%, 8%) scale(1.2); }
+    }
+
+    .quiz-wrapper {
+      position: relative;
+      z-index: 10;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    /* premium glass card */
+    .quiz-container {
+      background: rgba(12, 18, 32, 0.55);
+      backdrop-filter: blur(18px);
+      border-radius: 3rem;
+      padding: 2rem 2rem 2rem 2rem;
+      box-shadow: 0 30px 60px rgba(0, 0, 0, 0.5), 0 0 0 1px rgba(255, 255, 255, 0.1);
+      transition: all 0.4s cubic-bezier(0.2, 0.9, 0.4, 1.1);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+    }
+
+    /* header ultra modern */
+    .quiz-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+      margin-bottom: 2rem;
+      padding-bottom: 1rem;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .brand-icon {
+      font-size: 2.5rem;
+      filter: drop-shadow(0 4px 8px rgba(0,0,0,0.4));
+      animation: subtlePulse 2s infinite;
+    }
+    @keyframes subtlePulse {
+      0% { transform: scale(1); opacity: 0.9; }
+      50% { transform: scale(1.05); opacity: 1; }
+      100% { transform: scale(1); opacity: 0.9; }
+    }
+    .brand-link {
+      font-size: 1.9rem;
+      font-weight: 800;
+      background: linear-gradient(135deg, #FFF5C4, #A3FFD6, #6CC3FF);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      text-decoration: none;
+      letter-spacing: -0.5px;
+      transition: 0.2s;
+    }
+    .brand-link:hover {
+      transform: scale(1.02);
+      text-shadow: 0 0 8px rgba(0,255,200,0.3);
+    }
+
+    .youtube-glow {
+      background: linear-gradient(95deg, rgba(255, 50, 50, 0.25), rgba(255, 80, 80, 0.1));
+      backdrop-filter: blur(8px);
+      padding: 0.55rem 1.4rem;
+      border-radius: 60px;
+      border: 1px solid rgba(255, 80, 80, 0.7);
+      transition: all 0.2s;
+    }
+    .youtube-glow a {
+      color: #fff0f0;
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: 700;
+      font-size: 0.9rem;
+    }
+    .youtube-glow:hover {
+      background: rgba(255, 70, 70, 0.4);
+      transform: scale(1.02);
+      border-color: #ff8888;
+    }
+
+    /* stats bar premium */
+    .stats-panel {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+      background: rgba(0, 0, 0, 0.45);
+      backdrop-filter: blur(12px);
+      padding: 0.7rem 1.5rem;
+      border-radius: 80px;
+      margin-bottom: 2rem;
+      border: 1px solid rgba(255,255,240,0.1);
+    }
+    .stat-badge {
+      background: rgba(0, 20, 40, 0.7);
+      padding: 0.4rem 1.2rem;
+      border-radius: 40px;
+      font-weight: 600;
+      color: #eef5ff;
+      font-size: 0.9rem;
+      letter-spacing: 0.3px;
+    }
+    .progress-premium {
+      flex: 1;
+      max-width: 380px;
+      height: 10px;
+      background: rgba(255,255,255,0.2);
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: inset 0 1px 3px rgba(0,0,0,0.3);
+    }
+    .progress-fill {
+      width: 0%;
+      height: 100%;
+      background: linear-gradient(90deg, #3b82f6, #c084fc, #f97316);
+      border-radius: 20px;
+      transition: width 0.4s ease-out;
+      box-shadow: 0 0 6px #3b82f6;
+    }
+
+    /* question card luxe */
+    .question-card {
+      background: rgba(8, 14, 26, 0.7);
+      backdrop-filter: blur(20px);
+      border-radius: 2rem;
+      padding: 2rem;
+      margin-bottom: 2rem;
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      box-shadow: 0 20px 35px -12px rgba(0,0,0,0.5);
+      transition: all 0.2s;
+    }
+    .q-text {
+      font-size: 1.65rem;
+      font-weight: 700;
+      line-height: 1.4;
+      background: linear-gradient(135deg, #FFFFFF, #CFE6FF);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      margin-bottom: 2rem;
+      border-left: 5px solid #3b82f6;
+      padding-left: 1.3rem;
+    }
+
+    .options-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+    .option-card {
+      background: rgba(20, 32, 55, 0.65);
+      border-radius: 1.2rem;
+      padding: 1rem 1.4rem;
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      cursor: pointer;
+      transition: all 0.25s;
+      border: 1px solid rgba(255,255,255,0.05);
+    }
+    .option-card:hover:not(.disabled-opt) {
+      background: linear-gradient(95deg, #2c3e66, #1f2c48);
+      transform: translateX(8px);
+      border-color: #3b82f6;
+      box-shadow: 0 4px 12px rgba(59,130,246,0.3);
+    }
+    .custom-radio {
+      width: 22px;
+      height: 22px;
+      accent-color: #3b82f6;
+      cursor: pointer;
+    }
+    .opt-text {
+      font-size: 1rem;
+      font-weight: 500;
+      color: #f0f4ff;
+      flex: 1;
+      cursor: pointer;
+    }
+
+    .feedback-card {
+      margin-top: 1.8rem;
+      padding: 1rem 1.4rem;
+      border-radius: 1.2rem;
+      font-size: 0.95rem;
+      font-weight: 500;
+      backdrop-filter: blur(8px);
+      animation: fadeSlide 0.3s ease;
+    }
+    @keyframes fadeSlide {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .feedback-correct {
+      background: rgba(16, 185, 129, 0.2);
+      border-left: 6px solid #10b981;
+      color: #c6ffdb;
+    }
+    .feedback-wrong {
+      background: rgba(239, 68, 68, 0.2);
+      border-left: 6px solid #ef4444;
+      color: #ffe0e0;
+    }
+
+    /* navigation luxury */
+    .nav-luxury {
+      display: flex;
+      justify-content: space-between;
+      gap: 1rem;
+      flex-wrap: wrap;
+      margin-top: 0.5rem;
+    }
+    .btn {
+      background: rgba(20, 35, 60, 0.8);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(255,255,255,0.2);
+      padding: 0.85rem 2rem;
+      border-radius: 3rem;
+      font-weight: 700;
+      font-size: 0.95rem;
+      color: white;
+      cursor: pointer;
+      transition: 0.2s;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .btn-primary {
+      background: linear-gradient(105deg, #2563eb, #4f46e5);
+      border: none;
+      box-shadow: 0 4px 12px rgba(37,99,235,0.3);
+    }
+    .btn-primary:hover:not(:disabled) {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 20px rgba(37,99,235,0.5);
+    }
+    .btn-danger {
+      background: rgba(180, 70, 60, 0.85);
+    }
+    .btn-danger:hover:not(:disabled) {
+      background: #c2412c;
+      transform: scale(0.98);
+    }
+    .btn:active { transform: scale(0.96); }
+    .btn:disabled { opacity: 0.4; cursor: not-allowed; }
+
+    .final-score-glow {
+      text-align: center;
+      margin-top: 2rem;
+      background: linear-gradient(115deg, #1e1a3a, #0f0c24);
+      padding: 1.4rem;
+      border-radius: 2rem;
+      border: 1px solid rgba(255,215,0,0.5);
+      font-size: 1.5rem;
+      font-weight: 800;
+      color: #facc15;
+      text-shadow: 0 0 5px #ffb347;
+    }
+
+    @media (max-width: 680px) {
+      .quiz-container { padding: 1.2rem; }
+      .q-text { font-size: 1.25rem; }
+      .opt-text { font-size: 0.85rem; }
+      .brand-link { font-size: 1.3rem; }
+    }
+  </style>
+</head>
+<body>
+<div class="orb orb-1"></div>
+<div class="orb orb-2"></div>
+<div class="orb orb-3"></div>
+
+<div class="quiz-wrapper">
+  <div class="quiz-container">
+    <div class="quiz-header">
+      <div class="brand">
+        <span class="brand-icon">⛓️🔷</span>
+        <a href="https://youtube.com/@ebrahim..elghazaly?si=PwYwm7VRENKKmwg-" target="_blank" class="brand-link">EG code | ابراهيم الغزالي</a>
+      </div>
+      <div class="youtube-glow">
+        <a href="https://youtube.com/@ebrahim..elghazaly?si=PwYwm7VRENKKmwg-" target="_blank">
+          🎬Youtube اشترك الآن 📺
+        </a>
+      </div>
+    </div>
+
+    <div class="stats-panel">
+      <div class="stat-badge" id="questionCounter">السؤال 1 / 85</div>
+      <div class="progress-premium"><div class="progress-fill" id="progressFill"></div></div>
+      <div class="stat-badge" id="scoreDisplay">⭐ النتيجة: 0 / 85</div>
+    </div>
+
+    <div id="dynamicContent"></div>
+  </div>
+</div>
+
+<script>
+  // ---------- BUILD FULL QUESTION BANK (85 total: mixed MCQ + True/False, then shuffled for variety) ----------
+  // Original sets from provided materials (MCQ 35 items, True/False 50 items)
+  const rawMCQ = [
+    { text: "What fundamental problem does blockchain technology solve?", options: ["Data storage limitations", "The double-spending problem without central authority", "Internet connectivity issues", "Encryption weaknesses"], correct: 1, explanation: "Blockchain solves double-spending without central authority." },
+    { text: "Who is credited with creating Bitcoin and publishing the Bitcoin whitepaper?", options: ["Vitalik Buterin", "Nick Szabo", "Satoshi Nakamoto", "Gavin Wood"], correct: 2, explanation: "Satoshi Nakamoto published whitepaper in 2008." },
+    { text: "What is the primary difference between centralized and decentralized systems?", options: ["Centralized systems are faster", "Centralized systems have a single point of control, decentralized systems distribute control", "Centralized systems use blockchain", "Centralized systems are always more secure"], correct: 1, explanation: "Centralized = single control point; decentralized = distributed." },
+    { text: "Which of the following is NOT a characteristic of commodity money?", options: ["Durability", "Government decree as the sole source of value", "Portability", "Divisibility"], correct: 1, explanation: "Commodity money value comes from itself, not decree." },
+    { text: "What event in 1971 fundamentally changed the global monetary system?", options: ["Creation of the Euro", "Bretton Woods Agreement", "President Nixon suspending dollar convertibility to gold", "Establishment of the Federal Reserve"], correct: 2, explanation: "Nixon ended gold convertibility, moving to fiat." },
+    { text: "In public-key cryptography used in blockchain, what is the relationship between public and private keys?", options: ["They are identical", "Private key can be derived from public key", "Public key is derived from private key, reverse infeasible", "They are unrelated"], correct: 2, explanation: "One-way function: public key derived from private." },
+    { text: "What is the primary purpose of a digital signature in blockchain?", options: ["Encrypt transaction data", "Prove ownership and authorize transfers without revealing private key", "Compress transaction data", "Generate new addresses"], correct: 1, explanation: "Digital signatures prove authorization without exposing private key." },
+    { text: "Which hash function does Bitcoin primarily use?", options: ["SHA-256", "Keccak-256", "MD5", "RIPEMD-160"], correct: 0, explanation: "Bitcoin uses SHA-256." },
+    { text: "What is a Merkle tree primarily used for in blockchain?", options: ["Encrypting transactions", "Efficient verification of transaction inclusion in a block", "Generating private keys", "Consensus among nodes"], correct: 1, explanation: "Merkle trees enable efficient inclusion proofs." },
+    { text: "What is the mempool in blockchain networks?", options: ["Memory pool of confirmed transactions", "A node's local collection of valid but unconfirmed transactions", "Main blockchain database", "Mining reward calculation tool"], correct: 1, explanation: "Mempool holds pending unconfirmed transactions." },
+    { text: "What does a transaction's 'confirmation' mean?", options: ["Transaction has been signed", "Transaction has been broadcast to the network", "Transaction has been included in a block", "Transaction has been encrypted"], correct: 2, explanation: "First confirmation = inclusion in a block." },
+    { text: "In the UTXO model, what does UTXO stand for?", options: ["Unified Transaction Xchange Output", "Unspent Transaction Output", "Universal Token Xfer Operation", "Unconfirmed Transaction XOR"], correct: 1, explanation: "Unspent Transaction Output." },
+    { text: "What is the Byzantine Generals Problem?", options: ["A military strategy game", "A problem of achieving agreement among distributed participants despite faulty or malicious actors", "An encryption algorithm", "A networking protocol"], correct: 1, explanation: "Core distributed consensus problem." },
+    { text: "In Bitcoin mining, what is the nonce?", options: ["The transaction fee", "A number varied during mining to achieve a valid block hash", "The block reward", "The miner's signature"], correct: 1, explanation: "Nonce is varied to produce hash below target." },
+    { text: "How often does Bitcoin adjust its mining difficulty?", options: ["Every block", "Every 24 hours", "Every 2016 blocks (approximately two weeks)", "Every month"], correct: 2, explanation: "Adjusts every 2016 blocks." },
+    { text: "What is the maximum supply of Bitcoin that will ever exist?", options: ["100 million", "1 billion", "21 million", "Unlimited"], correct: 2, explanation: "21 million cap." },
+    { text: "In Proof of Stake systems, what is slashing?", options: ["Reducing block times", "Destroying part of a validator's stake as penalty for misbehavior", "Splitting the blockchain", "Increasing transaction fees"], correct: 1, explanation: "Slashing penalizes misbehavior." },
+    { text: "What was 'The Merge' in Ethereum's history?", options: ["A merger of two cryptocurrencies", "Ethereum's transition from Proof of Work to Proof of Stake", "Combining Ethereum and Bitcoin networks", "A smart contract upgrade"], correct: 1, explanation: "The Merge moved Ethereum to PoS, energy cut >99%." },
+    { text: "Which consensus mechanism requires validators to lock up tokens as collateral?", options: ["Proof of Work", "Proof of Stake", "Proof of Authority", "Proof of Elapsed Time"], correct: 1, explanation: "PoS requires staked collateral." },
+    { text: "What is the approximate energy reduction achieved by Ethereum's transition to Proof of Stake?", options: ["50%", "75%", ">99%", "25%"], correct: 2, explanation: "Energy drop >99% after The Merge." },
+    { text: "Which type of blockchain allows anyone to participate without permission?", options: ["Private blockchain", "Consortium blockchain", "Public blockchain", "Federated blockchain"], correct: 2, explanation: "Public = permissionless." },
+    { text: "What is a consortium blockchain?", options: ["A blockchain controlled by a single organization", "A blockchain jointly governed by multiple organizations", "A completely public blockchain", "A blockchain with no consensus mechanism"], correct: 1, explanation: "Consortium: multi-org governance." },
+    { text: "Which platform is an example of an enterprise-grade permissioned blockchain framework?", options: ["Bitcoin", "Ethereum", "Hyperledger Fabric", "Solana"], correct: 2, explanation: "Hyperledger Fabric is enterprise permissioned." },
+    { text: "What is a 'channel' in Hyperledger Fabric?", options: ["A communication protocol", "A private sub-network allowing specific groups to transact privately", "A consensus mechanism", "A type of smart contract"], correct: 1, explanation: "Channels enable private transactions." },
+    { text: "How many validators participate in Binance Smart Chain's consensus at any time?", options: ["100", "21", "1000", "Unlimited"], correct: 1, explanation: "BSC uses 21 validators." },
+    { text: "What is the primary advantage of EVM compatibility?", options: ["Faster transaction speeds", "Developers can deploy Ethereum-based dApps on other chains with minimal modification", "Better security", "Lower energy consumption"], correct: 1, explanation: "EVM compatibility allows easy porting of dApps." },
+    { text: "Walmart's Food Trust network, which reduced food traceability from 7 days to 2.2 seconds, is built on which platform?", options: ["Bitcoin", "Ethereum", "Hyperledger Fabric", "Binance Smart Chain"], correct: 2, explanation: "Built on Hyperledger Fabric." },
+    { text: "Who coined the term 'smart contract' in the 1990s?", options: ["Satoshi Nakamoto", "Vitalik Buterin", "Nick Szabo", "Gavin Wood"], correct: 2, explanation: "Nick Szabo coined smart contract." },
+    { text: "What is a smart contract?", options: ["A legal document stored on blockchain", "A self-executing program on blockchain that automatically enforces agreement terms", "A cryptocurrency wallet", "A mining algorithm"], correct: 1, explanation: "Self-executing code on blockchain." },
+    { text: "Why must smart contract execution be deterministic?", options: ["To make it faster", "So all nodes reach identical results and maintain consensus", "To reduce gas costs", "To enable encryption"], correct: 1, explanation: "Determinism = consensus safety." },
+    { text: "What is gas in Ethereum?", options: ["The fuel for mining hardware", "A unit measuring computational work, with each operation consuming gas", "A type of token", "A consensus mechanism"], correct: 1, explanation: "Gas measures computational work." },
+    { text: "Which EIP reformed Ethereum's fee market by introducing base fee burning?", options: ["EIP-1559", "EIP-20", "EIP-721", "EIP-1014"], correct: 0, explanation: "EIP-1559 introduced base fee burn." },
+    { text: "What is the primary purpose of the Ethereum Virtual Machine (EVM)?", options: ["To mine ether", "The runtime environment executing smart contract bytecode", "To store transaction data", "To generate private keys"], correct: 1, explanation: "EVM executes smart contract bytecode." },
+    { text: "Which of the following operations costs the most gas?", options: ["ADD (addition)", "MUL (multiplication)", "SSTORE (storage write)", "BALANCE (check balance)"], correct: 2, explanation: "Storage writes most expensive." },
+    { text: "What is the role of an oracle in blockchain?", options: ["To predict future prices", "To bring external data onto the blockchain deterministically", "To mine blocks", "To validate transactions"], correct: 1, explanation: "Oracles bring external data on-chain." }
+  ];
+
+  const rawTF = [
+    { text: "The double-spending problem only affects digital currencies, not physical money.", options: ["True", "False"], correct: 0, explanation: "Physical money cannot be double-spent." },
+    { text: "Fiat currency is backed by a physical commodity like gold.", options: ["True", "False"], correct: 1, explanation: "Fiat is government decree, not commodity-backed." },
+    { text: "Satoshi Nakamoto's true identity has been conclusively proven.", options: ["True", "False"], correct: 1, explanation: "Identity remains unknown." },
+    { text: "Centralized systems have no single point of failure.", options: ["True", "False"], correct: 1, explanation: "Centralized systems have single point of failure." },
+    { text: "Blockchain technology enables digital scarcity.", options: ["True", "False"], correct: 0, explanation: "Blockchain prevents double-spending, enabling scarcity." },
+    { text: "A private key can be derived from its corresponding public key.", options: ["True", "False"], correct: 1, explanation: "Computationally infeasible." },
+    { text: "Digital signatures in blockchain prove ownership without revealing the private key.", options: ["True", "False"], correct: 0, explanation: "Signatures prove ownership." },
+    { text: "SHA-256 produces a 512-bit output.", options: ["True", "False"], correct: 1, explanation: "SHA-256 produces 256-bit output." },
+    { text: "A Merkle root summarizes all transactions in a block with a single hash.", options: ["True", "False"], correct: 0, explanation: "Merkle root does that." },
+    { text: "The mempool is the same across all nodes in the network.", options: ["True", "False"], correct: 1, explanation: "Each node has its own mempool." },
+    { text: "A transaction with 6 confirmations on Bitcoin is mathematically certain and irreversible.", options: ["True", "False"], correct: 1, explanation: "Probabilistic finality only." },
+    { text: "In the UTXO model, your balance is the sum of all UTXOs you can spend.", options: ["True", "False"], correct: 0, explanation: "Balance = sum of spendable UTXOs." },
+    { text: "Proof of Work achieves consensus through computational competition.", options: ["True", "False"], correct: 0, explanation: "PoW uses computational competition." },
+    { text: "Bitcoin's difficulty adjusts after every block.", options: ["True", "False"], correct: 1, explanation: "Adjusts every 2016 blocks." },
+    { text: "Proof of Stake validators risk their own capital and can be slashed for misbehavior.", options: ["True", "False"], correct: 0, explanation: "Validators stake and can be slashed." },
+    { text: "Ethereum's transition to Proof of Stake increased energy consumption.", options: ["True", "False"], correct: 1, explanation: "Reduced >99% energy." },
+    { text: "The Byzantine Generals Problem is irrelevant to blockchain consensus.", options: ["True", "False"], correct: 1, explanation: "It's fundamental to consensus." },
+    { text: "In Proof of Stake, validators are selected randomly with probability proportional to their stake.", options: ["True", "False"], correct: 0, explanation: "Probability proportional to stake." },
+    { text: "Bitcoin's maximum supply is capped at 21 million coins.", options: ["True", "False"], correct: 0, explanation: "Capped at 21M." },
+    { text: "Public blockchains require permission to participate.", options: ["True", "False"], correct: 1, explanation: "Permissionless." },
+    { text: "Private blockchains are controlled by a single organization.", options: ["True", "False"], correct: 0, explanation: "Single entity controls private blockchain." },
+    { text: "Consortium blockchains are jointly governed by multiple organizations.", options: ["True", "False"], correct: 0, explanation: "Joint governance." },
+    { text: "Hyperledger Fabric uses the same consensus mechanism as Bitcoin.", options: ["True", "False"], correct: 1, explanation: "Fabric uses pluggable consensus, not PoW." },
+    { text: "Binance Smart Chain uses only 21 validators in its consensus.", options: ["True", "False"], correct: 0, explanation: "Uses 21 validators." },
+    { text: "EVM compatibility means a blockchain can run Ethereum smart contracts with minimal modification.", options: ["True", "False"], correct: 0, explanation: "EVM-compatible chains run Ethereum bytecode." },
+    { text: "Nick Szabo coined the term 'smart contract' in the 1990s.", options: ["True", "False"], correct: 0, explanation: "Szabo coined term." },
+    { text: "Smart contracts can access external APIs directly without oracles.", options: ["True", "False"], correct: 1, explanation: "Need oracles for external data." },
+    { text: "Gas in Ethereum prevents infinite loops by limiting computational work.", options: ["True", "False"], correct: 0, explanation: "Gas limits prevent infinite loops." },
+    { text: "EIP-1559 introduced a base fee that is burned and a priority fee for validators.", options: ["True", "False"], correct: 0, explanation: "EIP-1559 fee structure." },
+    { text: "The Ethereum Virtual Machine (EVM) executes bytecode deterministically on all nodes.", options: ["True", "False"], correct: 0, explanation: "Deterministic execution." },
+    { text: "A smart contract's code can be modified after deployment without special patterns.", options: ["True", "False"], correct: 1, explanation: "Immutable by default." },
+    { text: "Bitcoin uses proof-of-stake consensus.", options: ["True", "False"], correct: 1, explanation: "Bitcoin uses PoW." },
+    { text: "Private keys must be kept secret.", options: ["True", "False"], correct: 0, explanation: "Private keys control funds." },
+    { text: "A Merkle tree requires storing all transaction data inside the block header.", options: ["True", "False"], correct: 1, explanation: "Merkle root in header, not all data." },
+    { text: "The mempool can vary across nodes.", options: ["True", "False"], correct: 0, explanation: "Mempools differ." },
+    { text: "Six confirmations on Bitcoin guarantee absolute finality.", options: ["True", "False"], correct: 1, explanation: "Probabilistic only." },
+    { text: "UTXO model is used by Ethereum.", options: ["True", "False"], correct: 1, explanation: "Ethereum uses account model." },
+    { text: "Proof of Work consumes significant energy.", options: ["True", "False"], correct: 0, explanation: "PoW is energy intensive." },
+    { text: "Bitcoin halving occurs every 210,000 blocks.", options: ["True", "False"], correct: 0, explanation: "Halving reduces reward." },
+    { text: "Validators in PoS do not risk their own funds.", options: ["True", "False"], correct: 1, explanation: "They risk stake via slashing." },
+    { text: "Ethereum Classic is the result of a hard fork.", options: ["True", "False"], correct: 0, explanation: "DAO fork created Ethereum Classic." },
+    { text: "Smart contracts can hold and manage cryptocurrency.", options: ["True", "False"], correct: 0, explanation: "Contracts hold funds." },
+    { text: "Oracles are required for price feeds in DeFi.", options: ["True", "False"], correct: 0, explanation: "Oracles bring price data." },
+    { text: "EIP-1559 burning reduces Ether supply.", options: ["True", "False"], correct: 0, explanation: "Base fee burn reduces supply." },
+    { text: "SHA-256 is a hashing algorithm.", options: ["True", "False"], correct: 0, explanation: "Cryptographic hash." },
+    { text: "Bitcoin scripting language is Turing-complete.", options: ["True", "False"], correct: 1, explanation: "Bitcoin script is not Turing-complete." },
+    { text: "Consortium blockchains are permissionless.", options: ["True", "False"], correct: 1, explanation: "They are permissioned." },
+    { text: "Blockchain immutability means data cannot be changed once confirmed.", options: ["True", "False"], correct: 0, explanation: "Immutable ledger property." },
+    { text: "Ethereum gas limit is set per block.", options: ["True", "False"], correct: 0, explanation: "Block gas limit exists." }
+  ];
+
+  let fullBank = [...rawMCQ, ...rawTF];
+  // خلط الأسئلة: خلط كامل بحيث تظهر اختر وترو فولس بشكل عشوائي ومختلط
+  for (let i = fullBank.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [fullBank[i], fullBank[j]] = [fullBank[j], fullBank[i]];
+  }
+  
+  const TOTAL = fullBank.length; // 85
+  let userAnswers = new Array(TOTAL).fill(null);
+  let answered = new Array(TOTAL).fill(false);
+  let currentIndex = 0;
+
+  function computeScore() {
+    let s = 0;
+    for (let i = 0; i < TOTAL; i++) {
+      if (userAnswers[i] !== null && userAnswers[i] === fullBank[i].correct) s++;
+    }
+    return s;
+  }
+
+  function updateUI() {
+    document.getElementById("questionCounter").innerHTML = `السؤال ${currentIndex+1} / ${TOTAL}`;
+    const percent = ((currentIndex+1)/TOTAL)*100;
+    document.getElementById("progressFill").style.width = `${percent}%`;
+    const currentScore = computeScore();
+    document.getElementById("scoreDisplay").innerHTML = `⭐ النتيجة: ${currentScore} / ${TOTAL}`;
+  }
+
+  function render() {
+    const q = fullBank[currentIndex];
+    const selectedVal = userAnswers[currentIndex];
+    const isAns = answered[currentIndex];
+    const correctIdx = q.correct;
+
+    let optsHtml = '';
+    q.options.forEach((opt, idx) => {
+      const checkedAttr = (selectedVal === idx) ? 'checked' : '';
+      optsHtml += `
+        <div class="option-card" data-opt-index="${idx}">
+          <input type="radio" name="quizOption" class="custom-radio" value="${idx}" id="opt_${idx}" ${checkedAttr} ${isAns ? 'disabled' : ''}>
+          <label for="opt_${idx}" class="opt-text">${escapeHtml(opt)}</label>
+        </div>
+      `;
+    });
+
+    let feedbackHtml = '';
+    if (isAns && selectedVal !== null) {
+      const isCorrect = (selectedVal === correctIdx);
+      const correctAnswerText = q.options[correctIdx];
+      feedbackHtml = `
+        <div class="feedback-card ${isCorrect ? 'feedback-correct' : 'feedback-wrong'}">
+          <strong>${isCorrect ? '✅ إجابة صحيحة' : '❌ إجابة خاطئة'}</strong><br>
+          ${q.explanation ? q.explanation : ''} ${!isCorrect ? ` (الصحيح: ${correctAnswerText})` : ''}
+        </div>
+      `;
+    }
+
+    let finalHtml = '';
+    if (currentIndex === TOTAL-1 && answered[currentIndex]) {
+      const finalScore = computeScore();
+      finalHtml = `<div class="final-score-glow">🏆 اكتمل الاختبار 🏆<br>النتيجة النهائية: ${finalScore} / ${TOTAL}</div>`;
+    }
+
+    const content = `
+      <div class="question-card">
+        <div class="q-text">${escapeHtml(q.text)}</div>
+        <div class="options-grid" id="optionsGrid">${optsHtml}</div>
+        ${feedbackHtml}
+      </div>
+      <div class="nav-luxury">
+        <button class="btn" id="prevBtn" ${currentIndex === 0 ? 'disabled' : ''}>◀ السابق</button>
+        <button class="btn btn-primary" id="nextBtn" ${currentIndex === TOTAL-1 ? 'disabled' : ''}>التالي ▶</button>
+        <button class="btn btn-danger" id="resetBtn">⟳ إعادة الاختبار</button>
+      </div>
+      ${finalHtml}
+    `;
+
+    document.getElementById("dynamicContent").innerHTML = content;
+
+    if (!answered[currentIndex]) {
+      const radios = document.querySelectorAll('.custom-radio');
+      radios.forEach(radio => {
+        radio.addEventListener('change', (e) => {
+          const chosenVal = parseInt(e.target.value);
+          userAnswers[currentIndex] = chosenVal;
+          answered[currentIndex] = true;
+          updateUI();
+          render();
+        });
+      });
+    }
+
+    document.getElementById("prevBtn")?.addEventListener('click', () => {
+      if (currentIndex > 0) { currentIndex--; render(); updateUI(); }
+    });
+    document.getElementById("nextBtn")?.addEventListener('click', () => {
+      if (currentIndex < TOTAL-1) { currentIndex++; render(); updateUI(); }
+    });
+    document.getElementById("resetBtn")?.addEventListener('click', () => {
+      userAnswers = new Array(TOTAL).fill(null);
+      answered = new Array(TOTAL).fill(false);
+      currentIndex = 0;
+      render();
+      updateUI();
+    });
+    updateUI();
+  }
+
+  function escapeHtml(str) {
+    return str.replace(/[&<>]/g, function(m) {
+      if (m === '&') return '&amp;';
+      if (m === '<') return '&lt;';
+      if (m === '>') return '&gt;';
+      return m;
+    });
+  }
+
+  render();
+</script>
+</body>
+</html>
